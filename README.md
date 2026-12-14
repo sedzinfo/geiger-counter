@@ -37,7 +37,7 @@ Start the script
 cd geiger-counter/
 python3 geiger.py
 ```
-![Alt text](https://github.com/sedzinfo/geiger-counter/blob/main/script.png)
+![Alt text](https://github.com/sedzinfo/geiger-counter/blob/main/screenshot/script.png)
 
 Start prometheus
 ```
@@ -80,7 +80,7 @@ The configuration bellow will startup prometheus and the script automatically on
 
 Finally you need to create a grafana account and use the grafana_configuration.json to create the graphs shown bellow
 
-![Alt text](https://github.com/sedzinfo/geiger-counter/blob/main/grafana.png)
+![Alt text](https://github.com/sedzinfo/geiger-counter/blob/main/screenshot/grafana.png)
 
 ## Desktop app
 
@@ -103,9 +103,9 @@ A minute without a single count means that the counter has just started or does 
 
 The window follows the light or dark theme of the system, and the button at the top right switches it. Keys: 1 to 6 choose the period of the chart, R refreshes, S opens the settings, T switches the theme.
 
-![Desktop app, dark theme](https://github.com/sedzinfo/geiger-counter/blob/main/gui.png)
+![Desktop app, dark theme](https://github.com/sedzinfo/geiger-counter/blob/main/screenshot/gui.png)
 
-![Desktop app, light theme](https://github.com/sedzinfo/geiger-counter/blob/main/gui_light.png)
+![Desktop app, light theme](https://github.com/sedzinfo/geiger-counter/blob/main/screenshot/gui_light.png)
 
 ---
 

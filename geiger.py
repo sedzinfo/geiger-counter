@@ -91,10 +91,10 @@ class Geiger(object):
         self.timer.append(datetime.now())
         self.total_count += 1
         self.counter += 1
+        self.total_count_metric.inc()
 
     def __update_prometheus_metrics(self):
         while True:
-            self.total_count_metric.inc(self.total_count)
             self.counter_metric.set(self.counter)
             value_per_hour = round(self.counter / 151, 5)
             self.value_per_hour_metric.set(value_per_hour)
