@@ -82,6 +82,31 @@ Finally you need to create a grafana account and use the grafana_configuration.j
 
 ![Alt text](https://github.com/sedzinfo/geiger-counter/blob/main/grafana.png)
 
+## Desktop app
+
+`geiger_gui.py` is a window with the readings of the counter: the dose rate of the last minute and its level, the averages of the last hour and the last 24 hours against their usual range, and a chart of the history, from the last hour to the last year. It reads them from Prometheus, so it runs on any computer that can reach the server, the board included. It needs only Python 3 with Tkinter (on Debian and Ubuntu: `sudo apt-get install python3-tk`).
+```
+python3 geiger_gui.py
+```
+The ⚙ Settings button sets the Prometheus server: http://pip1.crabdance.com:1508 by default, http://localhost:9090 on the board itself. The window keeps it for the next start in `~/.config/geiger-counter/settings.json` (`%APPDATA%\geiger-counter` on Windows, `~/Library/Application Support/geiger-counter` on macOS). `--url` sets the server for one run only.
+
+The level compares the reading of the last minute with natural background radiation, which is 0.05 to 0.3 µSv/h in most places. The levels are a rough guide, not official limits:
+
+| µSv/h | Level |
+|---|---|
+| below 0.3 | Normal background |
+| 0.3 to 1 | Above normal background |
+| 1 to 10 | High |
+| 10 and above | Very high |
+
+A minute without a single count means that the counter has just started or does not count. The usual range is the middle 90% of the hourly averages of the last 30 days. "A year at the 24-hour rate" is the average of the last 24 hours over the 8,766 hours of a year.
+
+The window follows the light or dark theme of the system, and the button at the top right switches it. Keys: 1 to 6 choose the period of the chart, R refreshes, S opens the settings, T switches the theme.
+
+![Desktop app, dark theme](https://github.com/sedzinfo/geiger-counter/blob/main/gui.png)
+
+![Desktop app, light theme](https://github.com/sedzinfo/geiger-counter/blob/main/gui_light.png)
+
 ---
 
 ![Stars](https://img.shields.io/github/stars/sedzinfo/geiger-counter)
